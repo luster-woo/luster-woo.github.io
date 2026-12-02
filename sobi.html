@@ -18,35 +18,30 @@
 <p class="lead">소상공인·예비창업자에게 맞는 정책자금과 대출 상품을 찾아 주고, 신청 서류 작성을 돕는 플랫폼</p>
 <ul class="tags" aria-label="기술"><li>React 19</li><li>TypeScript</li><li>TanStack Query</li><li>Zustand</li><li>MSW</li><li>Jira</li></ul>
 <dl class="dmeta"><div><dt>기간</dt><dd><span class="ln">2026.08.17 ~ 10.02 (약 7주)</span><span class="ln">삼성청년SW·AI아카데미 프로젝트 우수상</span></dd></div><div><dt>인원</dt><dd>6인(프론트 2, 백엔드·AI 3, 인프라 1)</dd></div><div><dt>담당</dt><dd>프론트엔드 파트장(2명 중 리드). 기반, 인증, 대시보드, 마이페이지, 보안</dd></div><div><dt>범위</dt><dd>화면 22개 중 14개, API 56개 중 34개 연동</dd></div></dl>
-<p class="scope">정책자금 자격 판정, 서류 작성 도우미, OCR 검증 같은 기능의 백엔드·AI와 대출·지원사업 목록, 신청·서류 제출 화면은 다른 팀원의 작업입니다.</p>
+<p class="scope">자격 판정·서류 도우미·OCR의 백엔드와 AI, 목록·신청 화면은 팀원 작업입니다.</p>
 <p class="dgh"><a class="btn" href="https://github.com/luster-woo/Sobi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub 저장소</span></a></p>
-</header><nav class="toc" aria-label="이 페이지 목차"><ul><li><a href="#features">주요 기능</a></li><li><a href="#process">작업 방식이 어긋났던 일과 바꾼 방법</a></li><li><a href="#tech">기술적으로 한 것</a></li><li><a href="#github">GitHub</a></li></ul></nav><section class="dsec" id="features"><h2>주요 기능과 맡은 일</h2><ul class="feat"><li>프론트 초기 세팅과 구조(app / features / shared), 작업 분담</li><li>인증·온보딩, 대시보드, 마이페이지</li><li>프론트 보안 — accessToken은 메모리, refreshToken은 httpOnly 쿠키, XSS 차단, CSRF 표식, nginx 보안 헤더</li><li>401 재발급 처리 — 동시 요청이 몰려도 재발급은 한 번만</li></ul></section>
-<div class="prose"><h2 id="process">작업 방식이 어긋났던 일과 바꾼 방법</h2>
-<p>첫날 저는 Vite 설정, 디렉터리 구조, MSW, 토큰 처리를 MR 5건으로 올렸습니다. 같은 날 다른 프론트 팀원의 화면 목업이 MR 하나로 병합되면서 96개 파일이 그 위에 들어와 기반이 바뀌었고, 그 MR은 곧 되돌려졌습니다. 다음 날 제가 구조를 다시 세웠고 일정은 이틀 밀렸습니다.</p>
-<p>저는 프로토타입을 HTML 문서로 만들어 달라고 했는데, 팀원은 프로젝트 코드로 구현하는 것으로 이해했습니다. 결과물의 모양을 정확히 정하지 않고 넘긴 것은 제 쪽이었고, 상대가 어떻게 이해했는지 확인하는 절차도 없었습니다.</p>
-<div class="tw narrow"><table>
-<thead><tr><th>바꾼 것</th><th>방법</th></tr></thead>
-<tbody>
-<tr><th class="r">작업 순서</th><td>공통 구조 → 공용 UI → 기능 순서로 나눠 진행. 왜 이 순서인지 설명했고 팀원도 처음부터 동의</td></tr>
-<tr><th class="r">이해 확인</th><td>MR을 올리기 전에 화면을 공유해 같이 확인한 뒤 다음 단계로</td></tr>
-<tr><th class="r">질문 경로</th><td>막히면 혼자 진행하지 말고 바로 묻도록, 묻는 게 부담스럽지 않게</td></tr>
-<tr><th class="r">구조</th><td><code>app / features / shared</code>로 다시 세워 각자 맡은 경로 안에서 작업</td></tr>
-</tbody></table></div>
-<p style="margin-top:1rem">이후 되돌린 병합은 다시 없었고(git 기록, 09-08 이후 0건) 개발 마감도 지켰습니다. 남은 기간 둘이 계속 같이 가야 해서 사람을 탓하는 대화는 하지 않았습니다.</p>
+</header><nav class="toc" aria-label="이 페이지 목차"><ul><li><a href="#features">주요 기능</a></li><li><a href="#process">첫날 기반이 뒤집힌 일과 바꾼 작업 방식</a></li><li><a href="#tech">기술적으로 한 것</a></li><li><a href="#github">GitHub</a></li></ul></nav><section class="dsec" id="features"><h2>주요 기능과 맡은 일</h2><ul class="feat"><li>프론트 초기 구조(app / features / shared)와 작업 분담</li><li>인증·온보딩, 대시보드, 마이페이지</li><li>프론트 보안 — 토큰 보관, XSS 차단, 보안 헤더</li></ul></section>
+<div class="prose"><h2 id="process">첫날 기반이 뒤집힌 일과 바꾼 작업 방식</h2>
+<dl class="ts">
+<dt>상황</dt><dd>프론트엔드 파트장으로 첫날 Vite 설정, 디렉터리 구조, MSW, 토큰 처리를 MR 5건으로 올린 날</dd>
+<dt>문제</dt><dd>다른 팀원의 화면 목업이 MR 하나로 병합되며 96개 파일이 들어와 기반이 바뀌었고, 되돌린 뒤 구조를 다시 세우느라 일정이 이틀 밀렸습니다.</dd>
+<dt>원인</dt><dd>저는 프로토타입을 HTML 문서로 달라고 했는데 팀원은 프로젝트 코드로 이해했습니다. 결과물의 모양을 정확히 정하지 않고, 이해했는지 확인하지 않은 것은 제 쪽이었습니다.</dd>
+<dt>해결</dt><dd>공통 구조 → 공용 UI → 기능 순서로 나누고, MR 전에 화면을 공유해 같이 확인했습니다. 구조를 <code>app / features / shared</code>로 다시 세워 각자 맡은 경로 안에서 작업했습니다.</dd>
+<dt>결과</dt><dd>이후 되돌린 병합은 0건(git 기록, 09-08 이후)이었고 개발 마감도 지켰습니다.</dd>
+</dl>
 
 
 <h2 id="tech">기술적으로 한 것</h2>
 <h3>AI 서류 검증 결과를 지어내지 않는 화면</h3>
-<p>서버가 항목별 결과 없이 통과/실패와 문구 하나만 저장했습니다. AI 서버 규칙 파일을 읽어 서류마다 확인 항목을 표시하고, 실패하면 문구로 짚은 항목만 빨갛게 칠했습니다. AI가 첫 실패에서 멈췄는지 알 수 없어 나머지는 통과로 칠하지 않았습니다.</p>
+<p>서버가 통과/실패와 문구 하나만 저장해서, AI 서버 규칙 파일을 읽어 서류마다 확인 항목을 표시하고 문구가 짚은 항목만 빨갛게 칠했습니다. AI가 첫 실패에서 멈췄는지 알 수 없어 나머지는 통과로 칠하지 않았습니다.</p>
 <p class="chips" style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem;font-size:.86rem"><span style="border:1px solid #D9D8D1;padding:.2rem .7rem">판독</span><span style="border:1px solid #D9D8D1;padding:.2rem .7rem">서류 종류</span><span style="border:1px solid #D9D8D1;padding:.2rem .7rem">사업자번호</span><span style="border:1px solid #B3261E;color:#B3261E;background:#FBEDEC;font-weight:600;padding:.2rem .7rem">대표자명</span><span style="border:1px solid #D9D8D1;padding:.2rem .7rem">상호</span></p>
 <p class="legend">대표자명 불일치로 실패했을 때의 표시(규칙을 다시 그린 것)</p>
 
 <h3>Claude가 제안한 코드를 커밋 전에 거름</h3>
-<p>Claude가 토큰을 <code>localStorage</code>에 저장하는 코드를 제안했고, 보안 점검 중 직접 읽다가 발견해 반영하지 않았습니다. 같은 코드가 다시 제안될 수 있어서 이후 ESLint 규칙으로 <code>localStorage</code>, <code>dangerouslySetInnerHTML</code>, <code>target="_blank"</code>를 막았습니다.</p>
+<p>보안 점검 중 Claude가 토큰을 <code>localStorage</code>에 저장하는 코드를 제안한 것을 찾아 반영하지 않았습니다. 같은 제안이 다시 나와도 막히도록 ESLint 규칙으로 <code>localStorage</code>, <code>dangerouslySetInnerHTML</code>, <code>target="_blank"</code>를 막았습니다.</p>
 
 <h3>대시보드 건수 맞추기</h3>
-<p>서버 요약이 판정 결과를 보지 않고 전부 ‘신청 가능’으로 셌습니다. 목록 API 4개로 다시 세고, 신청 가능 + 확인 필요 + 불가 + 진행 중 = 전체가 되도록 칸을 다시 정했습니다(기준은 팀과 협의). 판정 조회 하나가 실패해도 나머지 카드는 그리게 했습니다.</p>
-<p class="note mono">테스트 계정 기준: 25 + 13 + 183 + 7 = 228</p>
+<p>서버 요약이 판정 결과를 보지 않고 전부 ‘신청 가능’으로 세서, 목록 API 4개로 다시 세고 신청 가능 + 확인 필요 + 불가 + 진행 중 = 전체가 되도록 칸을 다시 정했습니다(기준은 팀과 협의).</p>
 </div>
 <section class="dsec" id="github"><h2>GitHub</h2><ul class="gh"><li><a class="btn" href="https://github.com/luster-woo/Sobi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>github.com/luster-woo/Sobi</span></a></li></ul></section><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="ssabway.html"><span>이전</span>SSabway</a><a class="next" href="deploy.html"><span>다음</span>FinFit 배포</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>

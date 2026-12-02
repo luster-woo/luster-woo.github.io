@@ -22,40 +22,24 @@
 
 </header><nav class="toc" aria-label="이 페이지 목차"><ul><li><a href="#join">중첩 루프 조인 → 해시 조인</a></li><li><a href="#index">인덱스를 어디에 걸어야 빨라지는지</a></li></ul></nav>
 <div class="prose"><h2 id="join"><span class="num">A</span>중첩 루프 조인 → 해시 조인</h2>
-<p>교수님이 주신 조인 코드는 대여 기록 한 줄마다 고객 파일 전체를 다시 열어 읽었습니다(O(N×M)). 데이터가 20만 건이 되자 끝나지 않았습니다.</p>
-<p>고객 파일을 한 번만 읽어 <code>HashMap</code>에 올리고, 대여 기록을 한 번 훑으면서 찾도록 바꿨습니다(O(N+M)). 이때 주소 조건을 통과한 고객만 담아서, 조인할 대상 자체를 먼저 줄였습니다.</p>
-<div class="tw narrow"><table>
-<thead><tr><th>데이터</th><th>개선 전</th><th>개선 후</th></tr></thead>
-<tbody>
-<tr><th class="mono">2,000건</th><td class="mono">389ms</td><td class="mono">6ms</td></tr>
-<tr><th class="mono">20,000건</th><td class="mono">32,852ms</td><td class="mono"><mark>19ms</mark></td></tr>
-<tr><th class="mono">200,000건</th><td>끝나지 않아 중단</td><td class="mono">101ms*</td></tr>
-</tbody></table></div>
-<p class="note" style="margin-top:.75rem">* 20만 건 개선 후 값은 2024년 당시 실행 화면 기록.</p>
-<h4>측정 환경과 방법</h4>
-<ul>
-<li>2024년엔 개선 후만 쟀습니다. 개선 전은 2026.09에 원본 코드의 중첩 루프 호출을 되살려 같은 데이터(시드 0)로 다시 돌렸습니다.</li>
-<li>조인 결과 건수가 2024년 실행 화면과 같았습니다(0 / 11 / 133건).</li>
-<li>시간은 메서드 호출 전체를 잰 값이라 파일 읽기와 HashMap 적재가 포함됩니다.</li>
-<li>크기마다 1회 측정이고 같은 JVM에서 차례로 돌려서, 정밀한 벤치마크는 아닙니다.</li>
-</ul>
-<div>
-<h4>어느 변경이 효과가 컸나</h4>
-<p>Docker(JDK 17, MySQL 8.0) 환경에서 두 변경을 나눠 3회씩 쟀습니다. 효과는 거의 전부 HashMap 전환에서 나왔고, 조건을 먼저 거는 쪽은 남은 시간을 다시 절반쯤(2만 건 기준 21→10ms) 줄였습니다. 환경이 달라 절댓값은 위 표와 다릅니다.</p>
-</div>
+<dl class="ts">
+<dt>상황</dt><dd>전공 과목 과제로 받은 조인 코드를 돌리던 중</dd>
+<dt>문제</dt><dd>데이터가 20만 건이 되자 끝나지 않았습니다.</dd>
+<dt>원인</dt><dd>대여 기록 한 줄마다 고객 파일 전체를 다시 열어 읽었습니다(O(N×M)).</dd>
+<dt>해결</dt><dd>고객 파일을 한 번만 읽어 <code>HashMap</code>에 올리고 대여 기록을 한 번 훑게 바꿨습니다(O(N+M)). 주소 조건을 통과한 고객만 담아 대상도 먼저 줄였습니다.</dd>
+<dt>결과</dt><dd>2만 건 32,852ms → <mark>19ms</mark>, 20만 건은 끝나지 않던 것이 101ms</dd>
+</dl>
+<p class="note" style="margin-top:.75rem">개선 전 값은 2026.09에 원본 코드를 같은 데이터로 다시 돌려 잰 값이고, 크기마다 1회 측정이라 정밀한 벤치마크는 아닙니다. 20만 건 개선 후 값은 2024년 실행 화면 기록입니다.</p>
 
 
 <h2 id="index"><span class="num">B</span>인덱스를 어디에 걸어야 빨라지는지</h2>
-<p>조인과 <code>LIKE '%1111%'</code>가 있는 쿼리로 세 경우를 비교했습니다(MySQL 8.0, 테이블 각 20만 행, 워밍업 후 3회 중간값). 조인 조건 컬럼에 건 인덱스만 효과가 있었고, 쿼리에 없는 컬럼의 인덱스는 옵티마이저가 쓰지도 않았습니다.</p>
+<p>조인과 <code>LIKE '%1111%'</code>가 있는 쿼리로 세 경우를 비교했습니다(MySQL 8.0, 테이블 각 20만 행, 3회 중간값). 조인 조건 컬럼의 인덱스만 효과가 있었고, EXPLAIN에서 rented가 <code>type=ALL</code>에서 <code>type=ref</code>, rows=1로 바뀌었습니다.</p>
 <div class="meas">
 <div><span class="label">인덱스 없음</span><span class="v"><s>198ms</s></span></div>
 <div><span class="label">rented(dvdName)</span><span class="v"><s>198ms</s></span></div>
 <div><span class="label">rented(customerName)</span><span class="v"><mark>109ms</mark></span></div>
 </div>
-<h4>EXPLAIN으로 본 것</h4>
-<p>인덱스가 없으면 rented가 <code>type=ALL</code>(약 20만 행)이고, 조인 컬럼 인덱스를 걸면 <code>type=ref</code>, rows=1로 바뀝니다. 남은 시간은 customer 전체 스캔인데, 앞이 와일드카드인 LIKE라 address 인덱스로도 범위 검색이 되지 않습니다.</p>
-
-<p class="limit"><b>한계.</b> 2024년엔 인덱스 효과의 방향만 확인했고, 위 수치와 EXPLAIN은 2026.09 같은 쿼리로 다시 잰 값입니다. 학부 과제 데이터이고 운영 환경이 아닙니다.</p>
+<p class="limit"><b>한계.</b> 2024년엔 효과의 방향만 확인했고, 위 수치는 2026.09에 같은 쿼리로 다시 잰 값입니다. 학부 과제 데이터입니다.</p>
 </div>
 <nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="deploy.html"><span>이전</span>FinFit 배포</a><a class="next" href="index.html#experience"><span>다음</span>걸어온 길</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>

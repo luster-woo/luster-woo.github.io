@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>인증 서류를 서버 밖으로 보내지 않는 OCR · AudiSay · 이윤우</title><meta name="description" content="주민번호가 담긴 서류가 밖으로 나가지 않게 PaddleOCR 모델을 Spring 안에서 돌렸습니다.">
-<meta property="og:type" content="website"><meta property="og:title" content="인증 서류를 서버 밖으로 보내지 않는 OCR · AudiSay · 이윤우"><meta property="og:description" content="주민번호가 담긴 서류가 밖으로 나가지 않게 PaddleOCR 모델을 Spring 안에서 돌렸습니다.">
+<title>인증 서류를 서버 밖으로 보내지 않는 OCR · AudiSay · 이윤우</title><meta name="description" content="주민번호가 담긴 서류를 밖으로 보내지 않게 Spring 안에서 OCR을 돌렸습니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="인증 서류를 서버 밖으로 보내지 않는 OCR · AudiSay · 이윤우"><meta property="og:description" content="주민번호가 담긴 서류를 밖으로 보내지 않게 Spring 안에서 OCR을 돌렸습니다.">
 <meta name="author" content="이윤우"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22.5' font-size='15' font-weight='800' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EW.%3C/text%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -14,19 +14,15 @@
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden><a href="index.html#about">About</a><a href="index.html#ai">AI</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header><main id="main" class="detail"><div class="wrap narrow"><header class="dhead sub">
 <a class="back" href="audisay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.8l4.6-4.6L11 5l-7 7 7 7 1.4-1.4L7.8 13H19z"/></svg>AudiSay</a>
 <p class="eyebrow">AudiSay · 문제와 해결 4 / 4</p>
-<h1>인증 서류를 서버 밖으로 보내지 않는 OCR</h1><p class="lead">주민번호가 담긴 서류가 밖으로 나가지 않게 PaddleOCR 모델을 Spring 안에서 돌렸습니다.</p><p class="kbig">한 장 4.7초 → 0.96초</p></header>
+<h1>인증 서류를 서버 밖으로 보내지 않는 OCR</h1><p class="lead">주민번호가 담긴 서류를 밖으로 보내지 않게 Spring 안에서 OCR을 돌렸습니다.</p><p class="kbig">한 장 4.7초 → 0.96초</p></header>
 <div class="prose">
-<p>시각장애인 인증 서류에는 주민번호가 있습니다. 외부 AI를 쓰면 서류가 밖으로 나가고, 팀 GPU 서버는 공용인 데다 24시간마다 만료되고, Tesseract는 한국어 사진에 약했습니다. 그래서 PaddleOCR 모델(ONNX)을 Spring 안에서 돌렸습니다. OCR은 트랜잭션 밖에서 돌리고, 동시에 1개, 하루 5회까지만 받습니다.</p>
-<p>제 코드를 다시 점검하다가 1MB가 안 되는 PNG 한 장으로 서버 메모리가 바닥나는 구멍과, OCR이 오래 걸리면 서류 확인 없이 승인되던 구멍을 찾아 막았습니다.</p>
-<div class="tw narrow"><table>
-<thead><tr><th>항목</th><th>전</th><th>후</th></tr></thead>
-<tbody>
-<tr><th>견본 24장 판정</th><td>-</td><td>24/24</td></tr>
-<tr><th>한 장 처리(p50)</th><td>4.7초</td><td><mark>0.96초</mark></td></tr>
-<tr><th>메모리</th><td>600MB</td><td>410MB</td></tr>
-<tr><th>1억 화소 PNG(97KB)</th><td>OOM</td><td>0.74초</td></tr>
-</tbody></table></div>
-<p class="note" style="margin-top:.75rem">처리 시간은 글자 위치 모델을 server에서 mobile로 바꾼 전후이고, OOM은 힙 256MB 기준입니다.</p>
+<dl class="ts">
+<dt>상황</dt><dd>주민번호가 담긴 시각장애인 인증 서류를 판정하는 기능</dd>
+<dt>문제</dt><dd>외부 AI는 서류가 밖으로 나가고, 팀 GPU 서버는 공용이라 24시간마다 만료되고, Tesseract는 한국어 사진에 약했습니다.</dd>
+<dt>해결</dt><dd>PaddleOCR 모델(ONNX)을 Spring 안에서 실행. 동시에 1개, 하루 5회까지만 받음</dd>
+<dt>결과</dt><dd>견본 24장 24/24 판정, 한 장 4.7초 → <mark>0.96초</mark>(p50), 메모리 600 → 410MB</dd>
+<dt>점검</dt><dd>제 코드를 다시 보다가 작은 PNG 한 장으로 메모리가 바닥나는 구멍과, OCR이 오래 걸리면 확인 없이 승인되던 구멍을 찾아 막았습니다.</dd>
+</dl>
 
-</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="audisay-chatbot.html"><span>이전</span>음성 챗봇: 평가 문항을 먼저 만들고 고른 설계</a><a class="next" href="finfit.html"><span>다음</span>FinFit</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
+</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="audisay-chatbot.html"><span>이전</span>음성 챗봇: 평가 문항부터 만들고 고른 설계</a><a class="next" href="finfit.html"><span>다음</span>FinFit</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>

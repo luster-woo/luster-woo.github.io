@@ -26,35 +26,35 @@
 <dl class="profile"><div><dt>이름</dt><dd>이윤우</dd></div><div><dt>학력</dt><dd><span class="ln">경북대학교 응용생명과학부 환경생명화학전공</span><span class="ln">컴퓨터학부 글로벌소프트웨어융합전공 복수전공</span></dd></div><div><dt>교육</dt><dd>삼성청년SW·AI아카데미 15기</dd></div></dl>
 <ol class="proofs" aria-label="바꾸기 전과 뒤를 같은 조건으로 잰 값"><li><a href="audisay-pipeline.html">
 <span class="pv"><s>50/50</s><span class="to" aria-label="에서">→</span><b>0</b></span>
-<span class="pw">브로커 장애 중 메시지 유실</span><span class="pc">AudiSay · 로컬에서 RabbitMQ를 40초 멈춘 채 작업 50개</span></a></li><li><a href="audisay-read.html">
+<span class="pw">브로커 장애 중 메시지 유실</span><span class="pc">AudiSay · RabbitMQ 40초 중단</span></a></li><li><a href="audisay-read.html">
 <span class="pv"><s>562</s><span class="to" aria-label="에서">→</span><b>61ms</b></span>
 <span class="pw">해설 조회 p95</span><span class="pc">AudiSay · 로컬, 동시 요청 30</span></a></li><li><a href="finfit-read.html">
 <span class="pv"><s>4.5초</s><span class="to" aria-label="에서">→</span><b>80ms</b></span>
-<span class="pw">상품 조회 평균</span><span class="pc">FinFit · 로컬, 바꾸기 전과 같은 조건</span></a></li></ol>
+<span class="pw">상품 조회 평균</span><span class="pc">FinFit · 로컬, 같은 조건</span></a></li></ol>
 </div></section>
 <section class="sec wrap" id="about" aria-labelledby="about-title"><div class="sec-head"><p class="eyebrow">About</p><h2 id="about-title">개발할 때 붙잡는 네 가지</h2></div>
 <div class="about-grid"><article class="card about-card">
-<p class="key">Problem Solving</p><h3>증상에서 원인까지 좁혀 갑니다</h3><p>FinFit을 AWS EC2에 배포하며 막힌 장애 4건을 안에서 밖으로 좁혀 가며 원인을 찾았습니다. 증상별 문제해결 표 14항목과 배포일지로 남겨, 다음 사람이 같은 곳에서 막히지 않게 했습니다.</p>
+<p class="key">Problem Solving</p><h3>증상에서 원인까지 좁혀 갑니다</h3><p>FinFit 배포에서 막힌 장애 4건을 안쪽부터 바깥으로 좁혀 원인을 찾고, 증상별 해결 표로 남겼습니다.</p>
 <a class="more" href="deploy.html">FinFit 배포 기록<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
-<p class="key">Backend Engineering</p><h3>데이터와 메시지가 어긋나지 않게</h3><p>AudiSay에서 Spring Boot로 해설 생성 작업 흐름을 맡았습니다. RabbitMQ 단계별 작업 큐와 재시도·DLQ, 업무 데이터와 메시지를 한 트랜잭션에 저장하는 Outbox, 이벤트 멱등 처리, 진행률 SSE를 구현했습니다.</p>
+<p class="key">Backend Engineering</p><h3>데이터와 메시지가 어긋나지 않게</h3><p>AudiSay 해설 생성 작업 흐름을 RabbitMQ 작업 큐, Outbox, 멱등 처리로 만들었습니다.</p>
 <a class="more" href="audisay.html">AudiSay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
-<p class="key">System Reliability</p><h3>실패를 먼저 가정합니다</h3><p>브로커 장애, 동시 도착, 워커 멈춤 같은 상황을 로컬에서 일부러 만들어 옛 방식과 비교했습니다. FinFit에서는 AI API가 답을 주지 않으면 다른 모델, 그다음 규칙 계산으로 넘어가게 했습니다.</p>
+<p class="key">System Reliability</p><h3>실패를 먼저 가정합니다</h3><p>브로커 장애, 동시 도착 같은 상황을 일부러 만들어 옛 방식과 비교했습니다.</p>
 <a class="more" href="audisay-pipeline.html">장애 주입 테스트<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
-<p class="key">Continuous Improvement</p><h3>바꾼 것은 다시 재서 남깁니다</h3><p>2년 전 과제의 조인 코드를 같은 데이터로 다시 돌려 전후를 쟀습니다. 기간 안에 배포하지 못한 FinFit은 3개월 뒤에 배포했고, 첫 숫자를 결론으로 말했다가 다시 재서 고친 경험 뒤로는 조건을 바꿔 한 번 더 재기 전에 결론 내지 않습니다.</p>
+<p class="key">Continuous Improvement</p><h3>바꾼 것은 다시 재서 남깁니다</h3><p>2년 전 과제의 조인 코드를 같은 데이터로 다시 돌려 전후를 쟀습니다.</p>
 <a class="more" href="db.html">조인과 인덱스<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article></div></section>
 <section class="sec wrap" id="ai" aria-labelledby="ai-title"><div class="sec-head"><p class="eyebrow">AI</p><h2 id="ai-title">AI와 일하는 방식</h2></div>
-<p class="sec-note">코드 초안과 반복 작업은 AI에게 맡기고, 무엇을 만들지와 그 결과가 맞는지는 제가 판단합니다.</p>
+<p class="sec-note">코드 초안과 반복 작업은 AI에게 맡기고, 무엇을 만들지와 결과가 맞는지는 제가 판단합니다.</p>
 <div class="about-grid ai-grid"><article class="card about-card">
-<p class="key">Verify</p><h3>AI가 틀린 순간을 잡아 규칙으로 막습니다</h3><p>SOBI에서는 번역 키, 목 데이터, 문서 같은 반복 작업을 Claude에 맡기고, 번역은 화면에 띄워서, 목 데이터는 API 명세와 대조해서 확인했습니다. 보안 점검 중 Claude가 제안한 코드를 직접 읽다가 로그인 토큰을 localStorage에 저장하는 부분을 찾았고, accessToken은 메모리, refreshToken은 httpOnly 쿠키에 두도록 바꾼 뒤 ESLint 규칙으로 localStorage 사용을 막았습니다.</p>
+<p class="key">Verify</p><h3>틀린 순간을 잡아 규칙으로 막습니다</h3><p>Claude가 제안한 localStorage 토큰 저장을 보안 점검 중 찾아 고치고, ESLint 규칙으로 막았습니다.</p>
 <a class="more" href="sobi.html">SOBI<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
-<p class="key">Evaluate</p><h3>맡기기 전에 정답 기준부터 만듭니다</h3><p>AudiSay 챗봇 코드와 평가 스크립트의 상당 부분은 Claude와 함께 썼습니다. 평가 문항 192개와 채점 기준, 설계 결정과 버린 대안, 결과 해석은 제가 맡았습니다. 설계를 바꿀 때마다 같은 문항으로 다시 쟀고, 의도 분류 정확도를 95.5%에서 99.1%로 올렸습니다(112문항).</p>
+<p class="key">Evaluate</p><h3>맡기기 전에 정답 기준부터 만듭니다</h3><p>평가 문항 192개를 직접 쓰고 설계를 바꿀 때마다 다시 재, 의도 분류를 95.5% → 99.1%로 올렸습니다.</p>
 <a class="more" href="audisay-chatbot.html">음성 챗봇 평가<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
-<p class="key">Efficiency</p><h3>AI 비용과 지연은 재서 줄입니다</h3><p>AudiSay 챗봇은 모든 말을 LLM에 보내지 않고 규칙이 먼저 처리하게 해, 평가 문항 기준 말의 77.7%를 LLM 없이 처리하고 분류 비용을 77% 줄였습니다. 모델도 4개를 같은 조건으로 비교해, 정답률이 같은 상위 모델 대신 가벼운 모델을 골라 장면 찾기 비용을 84%, p95 응답을 3.09초에서 1.17초로 줄였습니다.</p>
+<p class="key">Efficiency</p><h3>비용과 지연은 재서 줄입니다</h3><p>말의 77.7%를 LLM 없이 처리해 분류 비용 −77%, 모델 4개를 비교해 장면 찾기 비용 −84%.</p>
 <a class="more" href="audisay-chatbot.html">음성 챗봇 설계<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
-<p class="key">Automate</p><h3>반복되는 확인은 도구로 만듭니다</h3><p>AudiSay에서는 측정 스크립트를 Claude와 함께 만들어, 성능·장애 측정 9종을 같은 방식으로 다시 돌릴 수 있게 했습니다. 자소서의 수치·역할이 기록과 다르면 제출을 막는 검사기와 회귀 테스트도 Claude Code로 만들어 쓰고 있습니다. 무엇을 확인할지는 제가 정하고, 코드는 AI와 함께 씁니다. Claude에 MCP 도구를 연결해 쓰는 일도 충분히 해 왔습니다.</p>
+<p class="key">Automate</p><h3>반복되는 확인은 도구로 만듭니다</h3><p>측정 스크립트와 자소서 사실 검사기를 Claude Code로 만들어 쓰고, MCP 도구를 연결해 활용합니다.</p>
 </article></div></section>
 <section class="sec wrap" id="skills" aria-labelledby="skills-title"><div class="sec-head"><p class="eyebrow">Skills</p><h2 id="skills-title">어디에 썼는지로 정리한 기술</h2></div>
-<p class="sec-note">숙련도 점수 대신 실제로 쓴 곳을 적었습니다. 팀 인프라 담당이 구축한 Jenkins·GitLab CI·Prometheus·Grafana는 넣지 않았습니다.</p>
+<p class="sec-note">숙련도 점수 대신 실제로 쓴 곳을 적었습니다.</p>
 <div class="skill-groups"><div class="skill-group"><h3>Backend</h3>
 <dl><div><dt>Java · Spring Boot · JPA</dt><dd>AudiSay 해설 생성 작업 흐름, 해설 조회 API, 음성 챗봇, 인증 서류 OCR</dd></div><div><dt>RabbitMQ · Redis</dt><dd>AudiSay 단계별 작업 큐·재시도·DLQ, 진행률 SSE용 Pub/Sub, 캐시, 분산 락</dd></div><div><dt>Python · Django · Django REST Framework</dt><dd>FinFit 백엔드 API 전부(2인 팀, 팀장)</dd></div></dl></div><div class="skill-group"><h3>Database</h3>
 <dl><div><dt>PostgreSQL</dt><dd>AudiSay pgvector 장면 검색 · FinFit 배포 때 SQLite에서 PostgreSQL 16으로 전환</dd></div><div><dt>SQLite</dt><dd>FinFit 개발 당시 DB</dd></div><div><dt>MySQL · JDBC</dt><dd>전공 데이터베이스 과목 과제 — 해시 조인, 인덱스 실험</dd></div></dl></div><div class="skill-group"><h3>Infrastructure</h3>
@@ -69,7 +69,7 @@
 <div class="thumb"><img src="audisay_chat.jpg" alt="AudiSay 화면" loading="lazy"></div>
 <div class="pcard-body"><p class="pmeta"><span>2026.10 – 11</span><span>AI 화면해설 서비스</span></p>
 <h3 class="ptitle" data-scramble-hover>AudiSay</h3>
-<p class="pdesc">Spring Boot로 해설 생성 작업 흐름, 음성 챗봇, 인증 서류 OCR을 만들었습니다. DB 저장과 메시지 발행 사이의 유실을 Outbox·재발행·멱등 처리로 막았습니다.</p>
+<p class="pdesc">Spring Boot로 해설 생성 작업 흐름, 음성 챗봇, 인증 서류 OCR을 만들었습니다.</p>
 <p class="pmetric"><span>해설 조회 p95</span><b>562 → 61ms</b></p>
 <ul class="tags" aria-label="기술"><li>Java 21</li><li>Spring Boot</li><li>RabbitMQ</li><li>Redis</li><li>PostgreSQL</li></ul>
 <span class="more">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></div></article><article class="card pcard big">
@@ -77,7 +77,7 @@
 <div class="thumb"><img src="finfit_recommend.jpg" alt="FinFit 화면" loading="lazy"></div>
 <div class="pcard-body"><p class="pmeta"><span>2026.05 – 06</span><span>금융상품 추천 서비스</span></p>
 <h3 class="ptitle" data-scramble-hover>FinFit</h3>
-<p class="pdesc">2인 팀의 팀장으로 백엔드 API 전부를 맡았습니다. 요청마다 부르던 외부 금융 API를 관리자 수집과 DB 조회로 나눴고, AI 서비스가 실패할 때의 대체 경로를 만들었습니다.</p>
+<p class="pdesc">2인 팀의 팀장으로 백엔드 API 전부를 맡았습니다.</p>
 <p class="pmetric"><span>상품 조회 평균</span><b>4.5초 → 80ms</b></p>
 <ul class="tags" aria-label="기술"><li>Python</li><li>Django REST Framework</li><li>PostgreSQL</li><li>Docker Compose</li><li>AWS EC2</li></ul>
 <span class="more">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></div></article><article class="card pcard big">
@@ -85,7 +85,7 @@
 <div class="thumb"><img src="ssabway_flow.jpg" alt="SSabway 화면" loading="lazy"></div>
 <div class="pcard-body"><p class="pmeta"><span>2026.07 – 08</span><span>지하철역 실내 길안내</span></p>
 <h3 class="ptitle" data-scramble-hover>SSabway</h3>
-<p class="pdesc">프론트엔드를 맡아 관리자 앱을 전담했습니다. 백엔드 API가 밀려 화면 작업이 멈추던 문제를 MSW 목 서버로 풀고, 실제 API가 나온 뒤 교체했습니다.</p>
+<p class="pdesc">관리자 앱을 전담했고, API 지연을 MSW로 풀었습니다.</p>
 <p class="pmetric"><span>관리자 API</span><b>9종 연동</b></p>
 <ul class="tags" aria-label="기술"><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>MSW</li><li>OpenVidu</li><li>Google Maps</li></ul>
 <span class="more">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></div></article><article class="card pcard big">
@@ -93,7 +93,7 @@
 <div class="thumb fit"><img src="sobi_dash_card.png" alt="SOBI 화면" loading="lazy"></div>
 <div class="pcard-body"><p class="pmeta"><span>2026.08 – 10</span><span>소상공인 정책자금 플랫폼</span></p>
 <h3 class="ptitle" data-scramble-hover>SOBI</h3>
-<p class="pdesc">프론트엔드 파트장(2명 중 리드)으로 기반 구조, 인증, 대시보드, 프론트 보안을 맡았습니다. 재작업이 났을 때 사람 문제가 아니라 작업 방식으로 정리했습니다.</p>
+<p class="pdesc">프론트엔드 파트장으로 기반 구조, 인증, 대시보드, 보안을 맡았습니다.</p>
 <p class="pmetric"><span>연동 범위</span><b>화면 14/22 · API 34/56</b></p>
 <ul class="tags" aria-label="기술"><li>React 19</li><li>TypeScript</li><li>TanStack Query</li><li>Zustand</li><li>MSW</li><li>Jira</li></ul>
 <span class="more">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></div></article></div>
@@ -103,7 +103,7 @@
 <div class="thumb fit"><img src="thumb_deploy.png" alt="FinFit 배포 화면" loading="lazy"></div>
 <div class="pcard-body"><p class="pmeta"><span>2026.09</span><span>배포와 인프라</span></p>
 <h3 class="ptitle" data-scramble-hover>FinFit 배포</h3>
-<p class="pdesc">로컬에서 운영 구성을 먼저 띄워 보고, 개발 환경과 다르게 둘 6가지를 정했습니다. 막힌 장애 4건을 안에서 밖으로 좁혀 해결했습니다.</p>
+<p class="pdesc">기간 안에 못 한 배포를 3개월 뒤 EC2에 직접 했습니다.</p>
 <p class="pmetric"><span>외부 응답</span><b>0.40s</b></p>
 <ul class="tags" aria-label="기술"><li>Docker Compose</li><li>nginx</li><li>gunicorn</li><li>PostgreSQL 16</li><li>AWS EC2</li></ul>
 <span class="more">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></div></article><article class="card pcard small">
@@ -111,7 +111,7 @@
 <div class="thumb text" aria-hidden="true"><span>O(N×M)</span><span>O(N+M)</span></div>
 <div class="pcard-body"><p class="pmeta"><span>2024</span><span>전공 과목 개인 과제</span></p>
 <h3 class="ptitle" data-scramble-hover>조인과 인덱스</h3>
-<p class="pdesc">대여 기록 한 줄마다 고객 파일 전체를 다시 읽던 조인을 HashMap 한 번 적재로 바꾸고, 인덱스 위치에 따른 차이를 EXPLAIN으로 확인했습니다.</p>
+<p class="pdesc">중첩 루프 조인을 해시 조인으로 바꾸고 인덱스 효과를 EXPLAIN으로 확인했습니다.</p>
 <p class="pmetric"><span>20,000건 조인</span><b>32.9초 → 19ms</b></p>
 <ul class="tags" aria-label="기술"><li>Java</li><li>JDBC</li><li>MySQL</li></ul>
 <span class="more">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></div></article></div></section>

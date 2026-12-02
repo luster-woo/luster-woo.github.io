@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>해설 조회가 느렸던 원인 · AudiSay · 이윤우</title><meta name="description" content="원인은 문장마다 하던 음성 주소 서명 계산이었습니다. 서명 주소만 캐시하고 응답을 압축했습니다.">
-<meta property="og:type" content="website"><meta property="og:title" content="해설 조회가 느렸던 원인 · AudiSay · 이윤우"><meta property="og:description" content="원인은 문장마다 하던 음성 주소 서명 계산이었습니다. 서명 주소만 캐시하고 응답을 압축했습니다.">
+<title>해설 조회가 느렸던 원인 · AudiSay · 이윤우</title><meta name="description" content="원인은 문장마다 하던 음성 주소 서명 계산이었습니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="해설 조회가 느렸던 원인 · AudiSay · 이윤우"><meta property="og:description" content="원인은 문장마다 하던 음성 주소 서명 계산이었습니다.">
 <meta name="author" content="이윤우"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22.5' font-size='15' font-weight='800' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EW.%3C/text%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -14,17 +14,15 @@
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden><a href="index.html#about">About</a><a href="index.html#ai">AI</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header><main id="main" class="detail"><div class="wrap narrow"><header class="dhead sub">
 <a class="back" href="audisay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.8l4.6-4.6L11 5l-7 7 7 7 1.4-1.4L7.8 13H19z"/></svg>AudiSay</a>
 <p class="eyebrow">AudiSay · 문제와 해결 2 / 4</p>
-<h1>해설 조회가 느렸던 원인</h1><p class="lead">원인은 문장마다 하던 음성 주소 서명 계산이었습니다. 서명 주소만 캐시하고 응답을 압축했습니다.</p><p class="kbig">p95 562 → 61ms</p></header>
+<h1>해설 조회가 느렸던 원인</h1><p class="lead">원인은 문장마다 하던 음성 주소 서명 계산이었습니다.</p><p class="kbig">p95 562 → 61ms</p></header>
 <div class="prose">
-<p>재생용 해설 조회가 동시 요청 30개에서 p95 562ms였습니다. 처음엔 N+1 쿼리나 DB 연결 부족을 의심했지만, 음성 주소 서명을 끈 채로 다시 재 보니 바로 빨라졌습니다. 원인은 문장마다 하던 서명 계산이었습니다.</p>
-<p>응답 전체를 캐시하면 관리자가 해설을 고칠 때마다 캐시를 비워야 해서, 음성 파일별 서명 주소만 유효기간의 1/6 동안 캐시했습니다. JSON 응답은 gzip으로 압축했습니다.</p>
-<div class="meas">
-<div><span class="label">p95</span><span class="v"><s>562ms → </s><mark>61ms</mark></span></div>
-<div><span class="label">처리량</span><span class="v"><s>90/초 → </s><mark>576/초</mark></span></div>
-<div><span class="label">응답 크기</span><span class="v"><s>66.9KB → </s><mark>10.8KB</mark></span></div>
-</div>
-<p class="note" style="margin-top:.75rem">같은 요청 100회, 동시 30으로 쟀습니다. 다음 병목은 DB 연결 풀로 옮겨 갔고 이번에는 손대지 않았습니다.</p>
-<p class="note">1번과 2번의 측정은 모두 로컬 PC에서 했고, 결과 파일을 저장소에 남겼습니다. 테스트용 스위치의 기본값은 운영 쪽으로 뒀습니다.</p>
+<dl class="ts">
+<dt>상황</dt><dd>재생용 해설 조회 API를 동시 요청 30개로 재던 중</dd>
+<dt>문제</dt><dd>p95가 562ms</dd>
+<dt>원인</dt><dd>N+1 쿼리와 DB 연결 부족을 먼저 의심했지만, 음성 주소 서명을 끄자 바로 빨라졌습니다. 문장마다 하던 서명 계산이 원인이었습니다.</dd>
+<dt>해결</dt><dd>응답 전체 대신 음성 파일별 서명 주소만 캐시(관리자가 해설을 고쳐도 캐시를 비우지 않아도 되게), JSON은 gzip 압축</dd>
+<dt>결과</dt><dd>p95 562ms → <mark>61ms</mark>, 처리량 90 → 576/초, 응답 66.9KB → 10.8KB (로컬, 같은 요청 100회)</dd>
+</dl>
 
-</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="audisay-pipeline.html"><span>이전</span>정상처럼 보이는 실패를 일부러 만들어 확인</a><a class="next" href="audisay-chatbot.html"><span>다음</span>음성 챗봇: 평가 문항을 먼저 만들고 고른 설계</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
+</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="audisay-pipeline.html"><span>이전</span>정상처럼 보이는 메시지 유실</a><a class="next" href="audisay-chatbot.html"><span>다음</span>음성 챗봇: 평가 문항부터 만들고 고른 설계</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>
