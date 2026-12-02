@@ -14,13 +14,13 @@
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header><main id="main" class="detail"><div class="wrap narrow"><header class="dhead sub">
 <a class="back" href="finfit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.8l4.6-4.6L11 5l-7 7 7 7 1.4-1.4L7.8 13H19z"/></svg>FinFit</a>
 <p class="eyebrow">FinFit · 문제와 해결 3 / 4</p>
-<h1>AI 응답이 잘못 올 때를 나눠서 처리</h1><p class="lead">응답이 오지 않을 때, 형식이 틀릴 때, 후보에 없는 상품을 말할 때를 따로 처리했습니다.</p><p class="kbig">GMS → Gemini → 규칙 기반</p></header>
+<h1>AI 응답이 잘못 올 때를 나눠서 처리</h1><p class="lead">응답이 오지 않을 때, 형식이 틀릴 때, 후보에 없는 상품을 말할 때를 따로 처리했습니다.</p><p class="kbig">기본 API → Gemini → 규칙 기반</p></header>
 <div class="prose">
-<p>추천, 상담, 번역, 주간 브리핑이 모두 외부 AI API(SSAFY GMS)를 썼습니다. 추천만큼은 AI가 실패해도 결과가 나오게 하려고 장애 전부터 아래처럼 만들어 두었습니다.</p>
+<p>추천, 상담, 번역, 주간 브리핑이 모두 외부 AI API(교육과정에서 제공한 LLM API)를 썼습니다. 추천만큼은 AI가 실패해도 결과가 나오게 하려고 장애 전부터 아래처럼 만들어 두었습니다.</p>
 <div class="tw"><table>
 <thead><tr><th>경우</th><th>처리</th></tr></thead>
 <tbody>
-<tr><th>응답이 오지 않음<small>요청 예외, 20초 타임아웃</small></th><td>GMS → Gemini 1.5 Flash → 규칙 기반 점수(55 + 최고금리 × 6 + 성향 보너스 8) 순서로 넘어감. 성향 기반 상품·주식 추천 두 경로에 적용</td></tr>
+<tr><th>응답이 오지 않음<small>요청 예외, 20초 타임아웃</small></th><td>기본 LLM API → Gemini 1.5 Flash → 규칙 기반 점수(55 + 최고금리 × 6 + 성향 보너스 8) 순서로 넘어감. 성향 기반 상품·주식 추천 두 경로에 적용</td></tr>
 <tr><th>형식이 틀림<small>JSON 대신 코드블록으로 감싸 옴</small></th><td>코드블록을 벗기고 파싱, 실패하면 배열 부분만 찾아 다시 파싱, 그래도 안 되면 빈 목록 → 규칙 기반. 500 오류로 번지지 않음</td></tr>
 <tr><th>후보에 없는 상품을 말함</th><td>AI가 준 상품 ID를 실제 후보 목록과 대조해 없거나 중복이면 버림. 점수는 0~100으로 자름</td></tr>
 </tbody></table></div>
@@ -57,5 +57,5 @@ result = normalized or _fallback_product_recommendations(test, products)</code><
 </div>
 <p class="note" style="margin-top:.5rem">전환 조건과 순서는 제가 정했고, 코드는 AI 코딩 도구로 작성한 뒤 직접 실행해 확인했습니다.</p>
 
-</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="finfit-criteria.html"><span>이전</span>금리만 높은 상품이 위로 오던 추천</a><a class="next" href="finfit-incident.html"><span>다음</span>발표 이틀 전 GMS 장애</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
+</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="finfit-criteria.html"><span>이전</span>금리만 높은 상품이 위로 오던 추천</a><a class="next" href="finfit-incident.html"><span>다음</span>발표 이틀 전 LLM API 장애</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>
