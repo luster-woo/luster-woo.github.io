@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 응답이 잘못 올 때를 나눠서 처리 · FinFit · 이윤우</title><meta name="description" content="응답이 오지 않을 때, 형식이 틀릴 때, 후보에 없는 상품을 말할 때를 따로 처리했습니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="AI 응답이 잘못 올 때를 나눠서 처리 · FinFit · 이윤우"><meta property="og:description" content="응답이 오지 않을 때, 형식이 틀릴 때, 후보에 없는 상품을 말할 때를 따로 처리했습니다.">
+<meta name="author" content="이윤우"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22.5' font-size='15' font-weight='800' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EW.%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a><header class="nav"><div class="nav-in">
+<a class="brand" href="index.html" aria-label="홈으로">WOO.</a>
+<nav class="nav-links" aria-label="주 메뉴"><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav>
+<div class="nav-tools"><button class="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0-5 1 3h-2l1-3Zm0 20-1-3h2l-1 3ZM2 12l3-1v2l-3-1Zm20 0-3 1v-2l3 1ZM4.9 4.9l2.8 1.4-1.4 1.4-1.4-2.8Zm14.2 14.2-2.8-1.4 1.4-1.4 1.4 2.8Zm0-14.2-1.4 2.8-1.4-1.4 2.8-1.4ZM4.9 19.1l1.4-2.8 1.4 1.4-2.8 1.4Z"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg></button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="mnav">메뉴</button></div></div>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header><main id="main" class="detail"><div class="wrap narrow"><header class="dhead sub">
+<a class="back" href="finfit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.8l4.6-4.6L11 5l-7 7 7 7 1.4-1.4L7.8 13H19z"/></svg>FinFit</a>
+<p class="eyebrow">FinFit · 문제와 해결 3 / 4</p>
+<h1>AI 응답이 잘못 올 때를 나눠서 처리</h1><p class="lead">응답이 오지 않을 때, 형식이 틀릴 때, 후보에 없는 상품을 말할 때를 따로 처리했습니다.</p><p class="kbig">GMS → Gemini → 규칙 기반</p></header>
+<div class="prose">
+<p>추천, 상담, 번역, 주간 브리핑이 모두 외부 AI API(SSAFY GMS)를 썼습니다. 추천만큼은 AI가 실패해도 결과가 나오게 하려고 장애 전부터 아래처럼 만들어 두었습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>경우</th><th>처리</th></tr></thead>
+<tbody>
+<tr><th>응답이 오지 않음<small>요청 예외, 20초 타임아웃</small></th><td>GMS → Gemini 1.5 Flash → 규칙 기반 점수(55 + 최고금리 × 6 + 성향 보너스 8) 순서로 넘어감. 성향 기반 상품·주식 추천 두 경로에 적용</td></tr>
+<tr><th>형식이 틀림<small>JSON 대신 코드블록으로 감싸 옴</small></th><td>코드블록을 벗기고 파싱, 실패하면 배열 부분만 찾아 다시 파싱, 그래도 안 되면 빈 목록 → 규칙 기반. 500 오류로 번지지 않음</td></tr>
+<tr><th>후보에 없는 상품을 말함</th><td>AI가 준 상품 ID를 실제 후보 목록과 대조해 없거나 중복이면 버림. 점수는 0~100으로 자름</td></tr>
+</tbody></table></div>
+<div>
+<pre><code># BE/financial_tests/services/recommendation_service.py
+def _call_ai(prompt):
+    gms_items = _call_gms(prompt)
+    if gms_items:
+        return gms_items
+    return _call_gemini(prompt)
+
+try:
+    ai_items = _call_ai(prompt)
+except requests.RequestException:
+    ai_items = []
+normalized = _normalize_recommendations(
+    ai_items, 'product_id', valid_ids)
+result = normalized or _fallback_product_recommendations(test, products)</code></pre>
+<p class="note" style="margin-top:.5rem">실패한 경우는 모두 마지막 줄에서 규칙 기반으로 넘어갑니다.</p>
+<pre><code>def _normalize_recommendations(items, id_key, valid_ids):
+    ...
+    for item in items:
+        try:
+            item_id = int(item.get(id_key))
+            score = float(item.get('score', 0))
+        except (TypeError, ValueError):
+            continue
+        if item_id not in valid_ids or item_id in seen:
+            continue
+        normalized.append({
+            id_key: item_id,
+            'score': max(0, min(score, 100)), ...</code></pre>
+<p class="note" style="margin-top:.5rem">후보에 없는 ID는 버립니다.</p>
+</div>
+<p class="note" style="margin-top:.5rem">전환 조건과 순서는 제가 정했고, 코드는 AI 코딩 도구로 작성한 뒤 직접 실행해 확인했습니다.</p>
+
+</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="finfit-criteria.html"><span>이전</span>금리만 높은 상품이 위로 오던 추천</a><a class="next" href="finfit-incident.html"><span>다음</span>발표 이틀 전 GMS 장애</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
+<script src="site.js" defer></script></body></html>
