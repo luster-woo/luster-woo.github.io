@@ -117,6 +117,8 @@ b,strong{font-weight:700}
 
 /* About */
 .about-grid{margin-top:2.5rem;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.ai-grid{grid-template-columns:repeat(2,1fr)}
+@media (max-width:960px){.ai-grid{grid-template-columns:1fr}}
 .about-card{padding:1.6rem 1.6rem 1.4rem;display:flex;flex-direction:column}
 .about-card .key{font-family:var(--mono);font-size:.76rem;color:var(--accent);letter-spacing:.02em}
 .about-card h3{margin-top:.55rem;font-size:1.25rem;letter-spacing:-.025em;line-height:1.4}
@@ -293,6 +295,12 @@ pre code{background:none;border:0;padding:0;font-size:inherit}
 .pager span{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mute);font-weight:400;margin-bottom:.25rem}
 .pager .next{text-align:right;grid-column:2}
 @media (min-width:1100px){.diagram:not(.small){margin-left:-6rem;margin-right:-6rem}}
+
+/* ── 줄바꿈: 낱말 중간·짧은 꼬리 줄 없이 ── */
+.ln{display:block}
+p,dd,li,figcaption,td,blockquote{text-wrap:pretty}
+h1,h2,h3,.lead,.hero-sub,.ptitle,.pw,.pc,.pmetric,.about-card h3,.contact h2,.sec-note,.timeline h3,.topics .tt,.pager a{text-wrap:balance}
+.pmetric b,.pv,.certs span,.when,.pmeta span{white-space:nowrap}
 
 /* ── 스크롤 등장 ── */
 .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
