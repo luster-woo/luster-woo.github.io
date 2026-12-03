@@ -13,15 +13,14 @@
 <button class="menu" type="button" aria-expanded="false" aria-controls="mnav">메뉴</button></div></div>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden><a href="index.html#about">About</a><a href="index.html#ai">AI</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header><main id="main" class="detail"><div class="wrap narrow"><header class="dhead sub">
 <a class="back" href="finfit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.8l4.6-4.6L11 5l-7 7 7 7 1.4-1.4L7.8 13H19z"/></svg>FinFit</a>
-<p class="eyebrow">FinFit · 문제와 해결 3 / 4</p>
+<p class="eyebrow">FinFit · 문제와 해결 3 / 3</p>
 <h1>AI 응답이 잘못 올 때를 나눠서 처리</h1><p class="lead">응답 없음, 형식 오류, 없는 상품을 따로 처리했습니다.</p><p class="kbig">기본 API → Gemini → 규칙 기반</p></header>
 <div class="prose">
 <dl class="ts">
-<dt>상황</dt><dd>추천, 상담, 번역, 주간 브리핑이 모두 외부 LLM API(교육과정 제공)를 썼습니다.</dd>
 <dt>문제</dt><dd>AI가 응답하지 않거나, 형식이 틀리거나, 후보에 없는 상품을 말하면 추천이 깨집니다.</dd>
 <dt>해결</dt><dd>응답이 없으면 기본 API → Gemini → 규칙 기반 점수로 넘어가고, 코드블록으로 감싼 응답은 벗겨서 다시 파싱하고, 후보에 없거나 중복된 상품 ID는 버렸습니다.</dd>
 <dt>결과</dt><dd>성향 기반 상품·주식 추천은 세 경우 모두 500 오류 없이 결과가 나옵니다. 전환 조건과 순서는 제가 정했고, 코드는 AI 코딩 도구로 쓴 뒤 직접 실행해 확인했습니다.</dd>
 </dl>
 
-</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="finfit-criteria.html"><span>이전</span>금리만 높은 상품이 위로 오던 추천</a><a class="next" href="finfit-incident.html"><span>다음</span>발표 이틀 전 LLM API 장애</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
+</div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="finfit-criteria.html"><span>이전</span>금리만 높은 상품이 위로 오던 추천</a><a class="next" href="ssabway.html"><span>다음</span>SSabway</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>

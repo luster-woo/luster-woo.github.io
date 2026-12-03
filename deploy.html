@@ -17,10 +17,10 @@
 <h1 data-scramble>FinFit 배포</h1>
 <p class="lead">기간 안에 배포하지 못한 FinFit을 3개월 뒤 AWS EC2에 직접 배포한 기록</p>
 <ul class="tags" aria-label="기술"><li>Docker Compose</li><li>nginx</li><li>gunicorn</li><li>PostgreSQL 16</li><li>AWS EC2</li></ul>
-<dl class="dmeta"><div><dt>일자</dt><dd>2026.09.12</dd></div><div><dt>진행</dt><dd>팀에 알리고 직접 진행</dd></div><div><dt>소요</dt><dd>로컬 리허설 포함 약 2시간</dd></div><div><dt>커밋</dt><dd><code>65159d1</code> (21파일 +810줄)</dd></div></dl>
+<dl class="dmeta"><div><dt>일자</dt><dd>2026.09.12</dd></div><div><dt>진행</dt><dd>팀에 알리고 직접 진행</dd></div></dl>
 
 <p class="dgh"><a class="btn" href="https://github.com/luster-woo/finance_pjt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub 저장소</span></a></p>
-</header><nav class="toc" aria-label="이 페이지 목차"><ul><li><a href="#features">주요 기능</a></li><li><a href="#rehearsal">로컬에서 먼저 띄워 본 운영 구성</a></li><li><a href="#arch">구성</a></li><li><a href="#blocked">서버에서 막힌 네 번 (합계 65분)</a></li><li><a href="#learned">배운 점</a></li><li><a href="#github">GitHub</a></li></ul></nav><section class="dsec" id="features"><h2>주요 기능과 맡은 일</h2><ul class="feat"><li>개발/운영 환경 분리: DB, 정적 파일, 스케줄러, 비밀값</li><li>nginx·web·스케줄러·DB 컨테이너 4개</li><li>재현 절차와 증상별 해결 표 14항목</li></ul></section>
+</header><nav class="toc" aria-label="이 페이지 목차"><ul><li><a href="#features">주요 기능</a></li><li><a href="#rehearsal">로컬에서 먼저 띄워 본 운영 구성</a></li><li><a href="#arch">구성</a></li><li><a href="#blocked">서버에서 막힌 네 번 (합계 65분)</a></li><li><a href="#github">GitHub</a></li></ul></nav><section class="dsec" id="features"><h2>주요 기능과 맡은 일</h2><ul class="feat"><li>개발/운영 환경 분리: DB, 정적 파일, 스케줄러, 비밀값</li><li>nginx·web·스케줄러·DB 컨테이너 4개</li><li>재현 절차와 증상별 해결 표 14항목</li></ul></section>
 <div class="prose"><h2 id="rehearsal">로컬에서 먼저 띄워 본 운영 구성</h2>
 <p>서버 첫 빌드가 10분 걸려서, 운영용 compose 파일을 로컬 Docker에서 먼저 실행해 마이그레이션, 정적 파일, nginx 경로, <code>DEBUG=False</code>, 스케줄러 기동을 확인했습니다. 그래서 서버에서 만난 문제 4건은 모두 인프라 설정이었고, 애플리케이션 오류는 없었습니다.</p>
 
@@ -39,7 +39,6 @@
 
 <h2 id="blocked">서버에서 막힌 네 번 <span class="note">(합계 65분)</span></h2>
 <dl class="ts">
-<dt>상황</dt><dd>EC2에 컨테이너 4개를 모두 띄운 뒤</dd>
 <dt>문제</dt><dd>밖에서 접속하면 타임아웃</dd>
 <dt>원인</dt><dd>Compose 설정부터 의심했지만 컨테이너가 다 떠 있어 접고, 안쪽부터 좁혀 갔습니다. localhost 200 → 80번 LISTEN → OS 방화벽 정상 → 서버가 자기 공인 IP로 요청해도 타임아웃. 보안 그룹에 HTTP(80) 규칙이 없었습니다.</dd>
 <dt>해결</dt><dd>보안 그룹 인바운드에 HTTP(80) 추가</dd>
@@ -53,7 +52,6 @@
 <tr><td class="r">10분</td><th>서버 안에서 <code>/api/</code>만 400</th><td>localhost 요청이 <code>ALLOWED_HOSTS</code>에 걸림. 설정이 아니라 테스트 방법 문제</td></tr>
 </tbody></table></div>
 
-<div class="limit"><b>하지 않은 것.</b> 도메인이 없어 HTTPS는 적용하지 않았고, 확인 뒤 인스턴스를 종료했습니다. 상시 운영과 모니터링은 해 보지 않았습니다. 증상별 해결 14항목은 저장소 <code>deploy/README.md</code>에 있습니다.</div>
 </div>
-<section class="dsec" id="learned"><h2>배운 점</h2><blockquote class="learn">환경 차이는 배포할 때 발견하는 것보다 처음부터 가정하지 않는 편이 싸다.</blockquote></section><section class="dsec" id="github"><h2>GitHub</h2><ul class="gh"><li><a class="btn" href="https://github.com/luster-woo/finance_pjt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>github.com/luster-woo/finance_pjt</span></a><span class="note">deploy/README.md, deploy/배포일지.md</span></li></ul></section><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="sobi.html"><span>이전</span>SOBI</a><a class="next" href="db.html"><span>다음</span>조인과 인덱스</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
+<section class="dsec" id="github"><h2>GitHub</h2><ul class="gh"><li><a class="btn" href="https://github.com/luster-woo/finance_pjt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>github.com/luster-woo/finance_pjt</span></a><span class="note">deploy/README.md, deploy/배포일지.md</span></li></ul></section><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="sobi.html"><span>이전</span>SOBI</a><a class="next" href="db.html"><span>다음</span>조인과 인덱스</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>

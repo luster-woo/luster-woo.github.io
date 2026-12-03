@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>동기화와 셸 주입 · 이윤우</title><meta name="description" content="전공 과목 과제에서 스레드 동기화 방식을 비교해 공유 변수를 없애는 쪽을 고르고, 원격 서버의 명령 실행을 셸을 거치지 않게 바꾼 기록">
+<meta property="og:type" content="website"><meta property="og:title" content="동기화와 셸 주입 · 이윤우"><meta property="og:description" content="전공 과목 과제에서 스레드 동기화 방식을 비교해 공유 변수를 없애는 쪽을 고르고, 원격 서버의 명령 실행을 셸을 거치지 않게 바꾼 기록">
+<meta name="author" content="이윤우"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22.5' font-size='15' font-weight='800' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EW.%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a><header class="nav"><div class="nav-in">
+<a class="brand" href="index.html" aria-label="홈으로">WOO.</a>
+<nav class="nav-links" aria-label="주 메뉴"><a href="index.html#about">About</a><a href="index.html#ai">AI</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav>
+<div class="nav-tools"><button class="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0-5 1 3h-2l1-3Zm0 20-1-3h2l-1 3ZM2 12l3-1v2l-3-1Zm20 0-3 1v-2l3 1ZM4.9 4.9l2.8 1.4-1.4 1.4-1.4-2.8Zm14.2 14.2-2.8-1.4 1.4-1.4 1.4 2.8Zm0-14.2-1.4 2.8-1.4-1.4 2.8-1.4ZM4.9 19.1l1.4-2.8 1.4 1.4-2.8 1.4Z"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg></button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="mnav">메뉴</button></div></div>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden><a href="index.html#about">About</a><a href="index.html#ai">AI</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header><main id="main" class="detail"><div class="wrap narrow"><header class="dhead">
+<a class="back" href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.8l4.6-4.6L11 5l-7 7 7 7 1.4-1.4L7.8 13H19z"/></svg>전체 프로젝트</a>
+<p class="eyebrow">전공 과목 개인 과제 · 2024</p>
+<h1 data-scramble>동기화와 셸 주입</h1>
+<p class="lead">전공 과목 과제에서 스레드 동기화 방식을 비교해 공유 변수를 없애는 쪽을 고르고, 원격 서버의 명령 실행을 셸을 거치지 않게 바꾼 기록</p>
+<ul class="tags" aria-label="기술"><li>C</li><li>pthread</li><li>ncurses</li><li>Linux</li></ul>
+<dl class="dmeta"><div><dt>과목</dt><dd>전공 과목 ‘시스템프로그래밍’(2024년 2학기)</dd></div><div><dt>형태</dt><dd>개인 과제</dd></div><div><dt>기술</dt><dd>C · pthread · ncurses · Linux</dd></div></dl>
+
+
+</header><nav class="toc" aria-label="이 페이지 목차"><ul><li><a href="#sync">락으로 막기 전에 공유를 없앤다</a></li><li><a href="#shell">입력을 걸러 내지 않고 셸을 거치지 않게</a></li></ul></nav>
+<div class="prose"><h2 id="sync"><span class="num">A</span>락으로 막기 전에 공유를 없앤다</h2>
+<dl class="ts">
+<dt>문제</dt><dd>모든 스레드가 전역 카운터 하나를 같이 올리면 합계가 정답보다 작게, 매번 다르게 나왔습니다.</dd>
+<dt>원인</dt><dd>카운터를 1 올리는 일이 한 번에 끝나지 않아, 두 스레드의 증가가 겹치면 한쪽이 사라졌습니다(경쟁 상태).</dd>
+<dt>해결</dt><dd>교재 예제의 뮤텍스 방식과 스레드마다 따로 세고 메인이 합치는 방식을 파일 N개를 받도록 고쳐 비교했습니다. 단어마다 잠금을 거는 대신 공유 변수 자체를 없앤 쪽이 낫다고 판단했습니다.</dd>
+<dt>결과</dt><dd>뮤텍스 0.654초 → 공유 제거 <mark>0.460초</mark>, 약 30% 단축(2026 재측정). 락 없음은 20회 모두 오답</dd>
+</dl>
+<div class="meas">
+<div><span class="label">락 없음</span><span class="v"><s>0.466초, 오답</s></span></div>
+<div><span class="label">뮤텍스</span><span class="v"><s>0.654초</s></span></div>
+<div><span class="label">공유 제거</span><span class="v"><mark>0.460초</mark></span></div>
+</div>
+
+
+<h2 id="shell"><span class="num">B</span>입력을 걸러 내지 않고 셸을 거치지 않게</h2>
+<dl class="ts">
+<dt>문제</dt><dd>처음엔 입력을 명령 문자열에 끼워 <code>popen()</code>으로 실행하고, 위험한 문자를 걸러 냈습니다.</dd>
+<dt>원인</dt><dd>명령 문자열이 셸을 거치는 한, 걸러 낼 목록에서 문자 하나만 빠져도 입력이 명령으로 해석될 수 있습니다.</dd>
+<dt>해결</dt><dd><code>pipe</code>, <code>fork</code>, <code>dup2</code>, <code>execlp</code>로 바꿔 인자를 배열로 넘겼습니다. 명령 문자열을 만들지 않으니 셸이 끼어들 자리가 없습니다. 과제 지시가 아니라 직접 판단해 바꿨습니다.</dd>
+<dt>결과</dt><dd>걸러 낼 문자 목록이 필요 없는 구조가 됐습니다. 성능 문제가 아니어서 따로 잰 값은 없습니다.</dd>
+</dl>
+</div>
+<nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="db.html"><span>이전</span>조인과 인덱스</a><a class="next" href="index.html#experience"><span>다음</span>걸어온 길</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
+<script src="site.js" defer></script></body></html>

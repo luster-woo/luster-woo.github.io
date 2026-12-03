@@ -17,11 +17,9 @@
 <h1>인증 서류를 서버 밖으로 보내지 않는 OCR</h1><p class="lead">주민번호가 담긴 서류를 밖으로 보내지 않게 Spring 안에서 OCR을 돌렸습니다.</p><p class="kbig">한 장 4.7초 → 0.96초</p></header>
 <div class="prose">
 <dl class="ts">
-<dt>상황</dt><dd>주민번호가 담긴 시각장애인 인증 서류를 판정하는 기능</dd>
 <dt>문제</dt><dd>외부 AI는 서류가 밖으로 나가고, 팀 GPU 서버는 공용이라 24시간마다 만료되고, Tesseract는 한국어 사진에 약했습니다.</dd>
 <dt>해결</dt><dd>PaddleOCR 모델(ONNX)을 Spring 안에서 실행. 동시에 1개, 하루 5회까지만 받음</dd>
 <dt>결과</dt><dd>견본 24장 24/24 판정, 한 장 4.7초 → <mark>0.96초</mark>(p50), 메모리 600 → 410MB</dd>
-<dt>점검</dt><dd>제 코드를 다시 보다가 작은 PNG 한 장으로 메모리가 바닥나는 구멍과, OCR이 오래 걸리면 확인 없이 승인되던 구멍을 찾아 막았습니다.</dd>
 </dl>
 
 </div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="audisay-chatbot.html"><span>이전</span>음성 챗봇: 평가 문항부터 만들고 고른 설계</a><a class="next" href="finfit.html"><span>다음</span>FinFit</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>

@@ -48,20 +48,16 @@
 <p class="key">Verify</p><h3>틀린 순간을 잡아 규칙으로 막습니다</h3><p>Claude가 제안한 localStorage 토큰 저장을 보안 점검 중 찾아 고치고, ESLint 규칙으로 막았습니다.</p>
 <a class="more" href="sobi.html">SOBI<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
 <p class="key">Evaluate</p><h3>맡기기 전에 정답 기준부터 만듭니다</h3><p>평가 문항 192개를 직접 쓰고 설계를 바꿀 때마다 다시 재, 의도 분류를 95.5% → 99.1%로 올렸습니다.</p>
-<a class="more" href="audisay-chatbot.html">음성 챗봇 평가<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
-<p class="key">Efficiency</p><h3>비용과 지연은 재서 줄입니다</h3><p>말의 77.7%를 LLM 없이 처리해 분류 비용 −77%, 모델 4개를 비교해 장면 찾기 비용 −84%.</p>
-<a class="more" href="audisay-chatbot.html">음성 챗봇 설계<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article><article class="card about-card">
-<p class="key">Automate</p><h3>반복되는 확인은 도구로 만듭니다</h3><p>측정 스크립트와 자소서 사실 검사기를 Claude Code로 만들어 쓰고, MCP 도구를 연결해 활용합니다.</p>
-</article></div></section>
+<a class="more" href="audisay-chatbot.html">음성 챗봇 평가<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></article></div></section>
 <section class="sec wrap" id="skills" aria-labelledby="skills-title"><div class="sec-head"><p class="eyebrow">Skills</p><h2 id="skills-title">어디에 썼는지로 정리한 기술</h2></div>
 <p class="sec-note">숙련도 점수 대신 실제로 쓴 곳을 적었습니다.</p>
 <div class="skill-groups"><div class="skill-group"><h3>Backend</h3>
 <dl><div><dt>Java · Spring Boot · JPA</dt><dd>AudiSay 해설 생성 작업 흐름, 해설 조회 API, 음성 챗봇, 인증 서류 OCR</dd></div><div><dt>RabbitMQ · Redis</dt><dd>AudiSay 단계별 작업 큐·재시도·DLQ, 진행률 SSE용 Pub/Sub, 캐시, 분산 락</dd></div><div><dt>Python · Django · Django REST Framework</dt><dd>FinFit 백엔드 API 전부(2인 팀, 팀장)</dd></div></dl></div><div class="skill-group"><h3>Database</h3>
-<dl><div><dt>PostgreSQL</dt><dd>AudiSay pgvector 장면 검색 · FinFit 배포 때 SQLite에서 PostgreSQL 16으로 전환</dd></div><div><dt>SQLite</dt><dd>FinFit 개발 당시 DB</dd></div><div><dt>MySQL · JDBC</dt><dd>전공 데이터베이스 과목 과제(해시 조인, 인덱스 실험)</dd></div></dl></div><div class="skill-group"><h3>Infrastructure</h3>
+<dl><div><dt>PostgreSQL</dt><dd>AudiSay pgvector 장면 검색 · FinFit 배포 때 SQLite에서 PostgreSQL 16으로 전환</dd></div><div><dt>MySQL · JDBC</dt><dd>전공 데이터베이스 과목 과제(해시 조인, 인덱스 실험)</dd></div></dl></div><div class="skill-group"><h3>Infrastructure</h3>
 <dl><div><dt>AWS EC2 · Docker · Docker Compose</dt><dd>FinFit 배포 1회, EC2 한 대에 컨테이너 4개(nginx·web·sched·db). 상시 운영 경험은 없음</dd></div><div><dt>Nginx · Gunicorn</dt><dd>FinFit 리버스 프록시·정적 파일 서빙, gunicorn 워커 3</dd></div></dl></div><div class="skill-group"><h3>Test · AI</h3>
 <dl><div><dt>JUnit · Mockito · WireMock · k6</dt><dd>AudiSay 장애 주입·성능 측정, 부하 테스트</dd></div><div><dt>LLM API · RAG · ONNX Runtime</dt><dd>AudiSay 챗봇(규칙 먼저, 애매한 말만 LLM), 키워드+벡터 검색, 서버 안 OCR</dd></div></dl></div><div class="skill-group"><h3>Frontend</h3>
-<dl><div><dt>TypeScript · React</dt><dd>SSabway 관리자 앱, SOBI 화면 22개 중 14개</dd></div><div><dt>JavaScript</dt><dd>웹 프로젝트 전반</dd></div><div><dt>Vue.js</dt><dd>아카데미 수업에서 학습(FinFit 화면은 팀원 담당)</dd></div></dl></div><div class="skill-group"><h3>Collaboration</h3>
-<dl><div><dt>Git · GitLab</dt><dd>아카데미 팀 프로젝트</dd></div><div><dt>GitHub</dt><dd>개인 저장소, 학습 기록(TIL), 이 홈페이지</dd></div><div><dt>Jira</dt><dd>SOBI·AudiSay 일감 관리</dd></div></dl></div></div></section>
+<dl><div><dt>TypeScript · React</dt><dd>SSabway 관리자 앱, SOBI 화면 22개 중 14개</dd></div></dl></div><div class="skill-group"><h3>Collaboration</h3>
+<dl><div><dt>Git · GitLab</dt><dd>아카데미 팀 프로젝트</dd></div><div><dt>Jira</dt><dd>SOBI·AudiSay 일감 관리</dd></div></dl></div></div></section>
 <section class="sec wrap" id="projects" aria-labelledby="projects-title"><div class="sec-head"><p class="eyebrow">Projects</p><h2 id="projects-title">문제를 풀어 온 기록</h2></div>
 <p class="sec-note">수치는 저장소 코드, 측정 결과 파일, 배포일지, 재측정 기록으로 확인한 값만 썼습니다. 팀 프로젝트에는 제가 맡은 범위를 따로 적었습니다.</p>
 <div class="pgrid"><article class="card pcard big">
@@ -114,6 +110,14 @@
 <p class="pdesc">중첩 루프 조인을 해시 조인으로 바꾸고 인덱스 효과를 EXPLAIN으로 확인했습니다.</p>
 <p class="pmetric"><span>20,000건 조인</span><b>32.9초 → 19ms</b></p>
 <ul class="tags" aria-label="기술"><li>Java</li><li>JDBC</li><li>MySQL</li></ul>
+<span class="more">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></div></article><article class="card pcard small">
+<a class="pcard-link" href="sysprog.html" aria-label="동기화와 셸 주입 자세히 보기"></a>
+<div class="thumb text" aria-hidden="true"><span>mutex</span><span>no share</span></div>
+<div class="pcard-body"><p class="pmeta"><span>2024</span><span>전공 과목 개인 과제</span></p>
+<h3 class="ptitle" data-scramble-hover>동기화와 셸 주입</h3>
+<p class="pdesc">뮤텍스 대신 공유 변수를 없애는 쪽을 골랐고, 원격 서버가 셸을 거치지 않게 바꿨습니다.</p>
+<p class="pmetric"><span>단어 1,000만 개 세기</span><b>0.654초 → 0.460초</b></p>
+<ul class="tags" aria-label="기술"><li>C</li><li>pthread</li><li>ncurses</li><li>Linux</li></ul>
 <span class="more">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></div></article></div></section>
 <section class="sec wrap" id="experience" aria-labelledby="experience-title"><div class="sec-head"><p class="eyebrow">Experience</p><h2 id="experience-title">걸어온 길</h2></div>
 <ol class="timeline"><span class="tl-fill" aria-hidden="true"></span><li><span class="dot" aria-hidden="true"></span>

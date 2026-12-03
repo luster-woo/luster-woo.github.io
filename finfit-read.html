@@ -13,17 +13,15 @@
 <button class="menu" type="button" aria-expanded="false" aria-controls="mnav">메뉴</button></div></div>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden><a href="index.html#about">About</a><a href="index.html#ai">AI</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav></header><main id="main" class="detail"><div class="wrap narrow"><header class="dhead sub">
 <a class="back" href="finfit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.8l4.6-4.6L11 5l-7 7 7 7 1.4-1.4L7.8 13H19z"/></svg>FinFit</a>
-<p class="eyebrow">FinFit · 문제와 해결 1 / 4</p>
+<p class="eyebrow">FinFit · 문제와 해결 1 / 3</p>
 <h1>상품 조회 평균 4.5초 → 80ms</h1><p class="lead">외부 API 호출을 관리자 수집과 DB 조회로 나눴습니다.</p><p class="kbig">4.5초 → 80ms</p></header>
 <div class="prose">
 <dl class="ts">
-<dt>상황</dt><dd>예·적금 상품 목록 API를 만들던 중</dd>
 <dt>문제</dt><dd>목록을 열 때마다 평균 4.5초가 걸렸습니다.</dd>
 <dt>원인</dt><dd>요청마다 금융감독원 FinLife API를 직접 불렀습니다. 외부 API 속도는 제가 바꿀 수 없었습니다.</dd>
 <dt>해결</dt><dd>관리자 전용 수집 API가 상품을 DB에 저장하고, 사용자 요청은 DB만 읽게 나눴습니다. 외부 API에 없던 검색·정렬·필터도 ORM으로 붙였습니다.</dd>
 <dt>결과</dt><dd>평균 4.5초 → <mark>80ms</mark> (같은 로컬 서버에서 전후 각 20번 잰 평균)</dd>
 </dl>
-<p class="note" style="margin-top:.75rem">상품 정보는 관리자가 다시 수집해야 갱신됩니다.</p>
 
 </div><nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="finfit.html"><span>이전</span>FinFit 개요</a><a class="next" href="finfit-criteria.html"><span>다음</span>금리만 높은 상품이 위로 오던 추천</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>

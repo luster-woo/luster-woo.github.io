@@ -18,18 +18,16 @@
 <p class="lead">전공 과목 과제의 중첩 루프 조인을 해시 조인으로 바꾸고, 인덱스를 어디에 걸어야 빨라지는지 확인한 실험</p>
 <ul class="tags" aria-label="기술"><li>Java</li><li>JDBC</li><li>MySQL</li></ul>
 <dl class="dmeta"><div><dt>과목</dt><dd>전공 과목 ‘데이터베이스’(2024년 2학기)</dd></div><div><dt>형태</dt><dd>개인 과제</dd></div><div><dt>기술</dt><dd>Java · JDBC · MySQL</dd></div></dl>
-<p class="scope">FinFit의 조회 개선과는 별개인 학부 과제 사례입니다.</p>
+
 
 </header><nav class="toc" aria-label="이 페이지 목차"><ul><li><a href="#join">중첩 루프 조인 → 해시 조인</a></li><li><a href="#index">인덱스를 어디에 걸어야 빨라지는지</a></li></ul></nav>
 <div class="prose"><h2 id="join"><span class="num">A</span>중첩 루프 조인 → 해시 조인</h2>
 <dl class="ts">
-<dt>상황</dt><dd>전공 과목 과제로 받은 조인 코드를 돌리던 중</dd>
 <dt>문제</dt><dd>데이터가 20만 건이 되자 끝나지 않았습니다.</dd>
 <dt>원인</dt><dd>대여 기록 한 줄마다 고객 파일 전체를 다시 열어 읽었습니다(O(N×M)).</dd>
 <dt>해결</dt><dd>고객 파일을 한 번만 읽어 <code>HashMap</code>에 올리고 대여 기록을 한 번 훑게 바꿨습니다(O(N+M)). 주소 조건을 통과한 고객만 담아 대상도 먼저 줄였습니다.</dd>
-<dt>결과</dt><dd>2만 건 32,852ms → <mark>19ms</mark>, 20만 건은 끝나지 않던 것이 101ms</dd>
+<dt>결과</dt><dd>2만 건 32,852ms → <mark>19ms</mark>(2026 재측정), 20만 건은 끝나지 않던 것이 101ms</dd>
 </dl>
-<p class="note" style="margin-top:.75rem">개선 전 값은 2026.09에 원본 코드를 같은 데이터로 다시 돌려 잰 값이고, 크기마다 1회 측정이라 정밀한 벤치마크는 아닙니다. 20만 건 개선 후 값은 2024년 실행 화면 기록입니다.</p>
 
 
 <h2 id="index"><span class="num">B</span>인덱스를 어디에 걸어야 빨라지는지</h2>
@@ -39,7 +37,6 @@
 <div><span class="label">rented(dvdName)</span><span class="v"><s>198ms</s></span></div>
 <div><span class="label">rented(customerName)</span><span class="v"><mark>109ms</mark></span></div>
 </div>
-<p class="limit"><b>한계.</b> 2024년엔 효과의 방향만 확인했고, 위 수치는 2026.09에 같은 쿼리로 다시 잰 값입니다. 학부 과제 데이터입니다.</p>
 </div>
-<nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="deploy.html"><span>이전</span>FinFit 배포</a><a class="next" href="index.html#experience"><span>다음</span>걸어온 길</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
+<nav class="pager" aria-label="이전·다음 페이지"><a class="prev" href="deploy.html"><span>이전</span>FinFit 배포</a><a class="next" href="sysprog.html"><span>다음</span>동기화와 셸 주입</a></nav></div></main><footer class="foot"><div class="wrap foot-in"><span>© 2026 이윤우</span><span><a href="https://github.com/luster-woo">GitHub</a><a href="mailto:leeyw001013@naver.com">Email</a></span><span>마지막 수정 2026.12</span></div></footer>
 <script src="site.js" defer></script></body></html>
